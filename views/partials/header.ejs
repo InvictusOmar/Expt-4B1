@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof pageTitle !== 'undefined' ? pageTitle + ' // ' : '' %>MIXR</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍹</text></svg>">
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <a href="/" class="logo-block">
+      <div class="logo-dot"></div>
+      <div class="logo-text">MIX<span>R</span></div>
+    </a>
+
+    <form class="header-search" action="/search" method="GET">
+      <div class="search-prefix">$&gt;&nbsp;search</div>
+      <input
+        class="search-input"
+        type="text"
+        name="q"
+        placeholder="type a cocktail name..."
+        value="<%= typeof query !== 'undefined' ? query : '' %>"
+        autocomplete="off"
+        spellcheck="false"
+      >
+      <button class="search-btn" type="submit">EXEC</button>
+    </form>
+
+    <nav class="header-nav">
+      <a href="/filter?value=Alcoholic" class="nav-item">Alcoholic</a>
+      <a href="/filter?value=Non_Alcoholic" class="nav-item">Non-Alc</a>
+      <a href="/" class="nav-item">Random</a>
+    </nav>
+  </div>
+
+  <div class="header-status">
+    <div class="status-item">
+      <div class="status-dot green"></div>
+      <span>API CONNECTED</span>
+    </div>
+    <div class="status-item">
+      <div class="status-dot yellow"></div>
+      <span>THECOCKTAILDB v1</span>
+    </div>
+    <div class="status-item">
+      <span id="live-time">--:--:--</span>
+    </div>
+    <div class="status-item" style="margin-left:auto;">
+      <span style="color:#333;">EST. 1920 // NEW YORK CITY</span>
+    </div>
+  </div>
+</header>

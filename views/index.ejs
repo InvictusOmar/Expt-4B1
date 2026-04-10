@@ -1,0 +1,156 @@
+<%- include('partials/header', { pageTitle: drink ? drink.strDrink.toUpperCase() : 'ERROR', query: '' }) %>
+
+<% if (!drink) { %>
+  <div class="empty-state fade-in">
+    <div class="empty-code">ERR</div>
+    <p class="empty-msg"><%= error || 'Failed to load cocktail' %></p>
+    <a href="/" class="btn btn-pink">RETRY</a>
+  </div>
+<% } else { %>
+
+<div class="page-grid">
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+
+    <!-- HERO -->
+    <div class="drink-hero fade-in">
+      <div class="drink-info">
+        <div class="drink-tag-row delay-1 fade-in">
+          <% if (drink.strAlcoholic) { %>
+            <span class="tag <%= drink.strAlcoholic === 'Non alcoholic' ? 'green' : 'pink' %>">
+              <%= drink.strAlcoholic.toUpperCase() %>
+            </span>
+          <% } %>
+          <% if (drink.strCategory) { %>
+            <span class="tag yellow"><%= drink.strCategory.toUpperCase() %></span>
+          <% } %>
+          <% if (drink.strGlass) { %>
+            <span class="tag"><%= drink.strGlass.toUpperCase() %></span>
+          <% } %>
+          <span class="tag">ID:<%= drink.idDrink %></span>
+        </div>
+
+        <h1 class="drink-name delay-2 fade-in"><%= drink.strDrink %></h1>
+
+        <div class="drink-meta-grid delay-2 fade-in">
+          <div class="meta-cell">
+            <div class="meta-label">Category</div>
+            <div class="meta-value"><%= drink.strCategory || '—' %></div>
+          </div>
+          <div class="meta-cell">
+            <div class="meta-label">Glass</div>
+            <div class="meta-value"><%= drink.strGlass || '—' %></div>
+          </div>
+          <div class="meta-cell">
+            <div class="meta-label">Type</div>
+            <div class="meta-value"><%= drink.strAlcoholic || '—' %></div>
+          </div>
+          <div class="meta-cell">
+            <div class="meta-label">Ingredients</div>
+            <div class="meta-value"><%= ingredients.length %></div>
+          </div>
+        </div>
+
+        <% if (drink.strInstructions) { %>
+          <p class="drink-instructions delay-3 fade-in">
+            <%= drink.strInstructions %>
+          </p>
+        <% } %>
+
+        <div class="btn-row delay-3 fade-in">
+          <a href="/" class="btn btn-pink">↺ NEW RANDOM</a>
+          <a href="/search?q=<%= encodeURIComponent(drink.strCategory || '') %>" class="btn btn-outline">BROWSE CATEGORY →</a>
+        </div>
+      </div>
+
+      <!-- IMAGE -->
+      <div class="drink-image-panel">
+        <% if (drink.strDrinkThumb) { %>
+          <img class="drink-img" src="<%= drink.strDrinkThumb %>" alt="<%= drink.strDrink %>">
+        <% } else { %>
+          <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;opacity:0.05;font-size:8rem;">🍸</div>
+        <% } %>
+        <div class="img-overlay"></div>
+        <div class="img-corner"></div>
+        <div class="img-corner-br"></div>
+        <div class="img-label"><%= drink.strDrink.toUpperCase() %></div>
+      </div>
+    </div>
+
+    <!-- INGREDIENTS -->
+    <% if (ingredients && ingredients.length > 0) { %>
+      <div class="ingredients-panel delay-3 fade-in">
+        <div class="panel-header">
+          <span class="panel-title">// Ingredients</span>
+          <span class="panel-count"><%= ingredients.length %> items</span>
+        </div>
+        <div class="ingredients-list">
+          <% ingredients.forEach(function(ing, i) { %>
+            <div class="ingredient-row">
+              <span class="ing-name"><%= ing.name %></span>
+              <span class="ing-measure"><%= ing.measure %></span>
+            </div>
+          <% }); %>
+        </div>
+      </div>
+    <% } %>
+
+  </div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-block">
+      <div class="sidebar-header">
+        <span>Quick Nav</span>
+        <span class="sidebar-header-accent">●</span>
+      </div>
+      <a href="/" class="quick-link">
+        <span>↺ Random cocktail</span>
+        <span class="ql-arrow">→</span>
+      </a>
+      <a href="/filter?value=Alcoholic" class="quick-link">
+        <span>Alcoholic selection</span>
+        <span class="ql-arrow">→</span>
+      </a>
+      <a href="/filter?value=Non_Alcoholic" class="quick-link">
+        <span>Non-alcoholic</span>
+        <span class="ql-arrow">→</span>
+      </a>
+      <a href="/search?q=martini" class="quick-link">
+        <span>Search: Martini</span>
+        <span class="ql-arrow">→</span>
+      </a>
+      <a href="/search?q=margarita" class="quick-link">
+        <span>Search: Margarita</span>
+        <span class="ql-arrow">→</span>
+      </a>
+      <a href="/search?q=sour" class="quick-link">
+        <span>Search: Sour</span>
+        <span class="ql-arrow">→</span>
+      </a>
+    </div>
+
+    <div class="sidebar-block">
+      <div class="sidebar-header"><span>Current Drink</span></div>
+      <div class="sidebar-stat">
+        <div class="stat-num"><%= ingredients.length %></div>
+        <div class="stat-label">Ingredients</div>
+      </div>
+      <div class="sidebar-stat" style="border-top:1px solid var(--border);">
+        <div class="stat-num" style="font-size:1.8rem;color:var(--green);word-break:break-all;"><%= drink.idDrink %></div>
+        <div class="stat-label">Drink ID</div>
+      </div>
+    </div>
+
+    <div class="sidebar-block">
+      <div class="sidebar-header"><span>System Note</span></div>
+      <p class="sidebar-note">
+        Cocktail data served live from TheCocktailDB. Hit ↺ for a new random pour. All measurements are approximations — bartenders know best.
+      </p>
+    </div>
+  </aside>
+</div>
+
+<% } %>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,75 @@
+<%- include('partials/header', { pageTitle: 'SEARCH: ' + query.toUpperCase(), query: query }) %>
+
+<div class="results-header-bar fade-in">
+  <div>
+    <div style="font-size:0.58rem;letter-spacing:0.2em;color:var(--text-faint);text-transform:uppercase;margin-bottom:0.3rem;">
+      // search results for
+    </div>
+    <div class="results-query">"<em><%= query %></em>"</div>
+  </div>
+  <div class="results-meta">
+    <% if (error) { %>
+      <span style="color:var(--pink);">0 RESULTS</span>
+    <% } else { %>
+      <span style="color:var(--green);"><%= drinks.length %> RESULT<%= drinks.length !== 1 ? 'S' : '' %></span>
+    <% } %>
+  </div>
+</div>
+
+<div class="filter-bar">
+  <a href="/filter?value=Alcoholic" class="filter-btn">Alcoholic</a>
+  <a href="/filter?value=Non_Alcoholic" class="filter-btn">Non-Alcoholic</a>
+  <a href="/search?q=martini" class="filter-btn">Martini</a>
+  <a href="/search?q=margarita" class="filter-btn">Margarita</a>
+  <a href="/search?q=rum" class="filter-btn">Rum</a>
+  <a href="/search?q=vodka" class="filter-btn">Vodka</a>
+  <a href="/search?q=gin" class="filter-btn">Gin</a>
+  <a href="/" class="filter-btn" style="margin-left:auto;">↺ Random</a>
+</div>
+
+<% if (error || drinks.length === 0) { %>
+  <div class="empty-state fade-in">
+    <div class="empty-code">404</div>
+    <p class="empty-msg"><%= error || 'No cocktails matched your query' %></p>
+    <div style="display:flex;gap:1px;">
+      <a href="/" class="btn btn-pink">↺ RANDOM DRINK</a>
+      <a href="/filter?value=Alcoholic" class="btn btn-outline">BROWSE ALL →</a>
+    </div>
+  </div>
+<% } else { %>
+  <div class="cards-container">
+    <div class="cards-grid">
+      <% drinks.forEach(function(drink, i) { %>
+        <a
+          href="/cocktail/<%= drink.idDrink %>"
+          class="card"
+          style="animation: fadeIn 0.4s ease forwards <%= (i * 0.03).toFixed(2) %>s; opacity:0;"
+        >
+          <div class="card-img-wrap">
+            <% if (drink.strDrinkThumb) { %>
+              <img
+                class="card-img"
+                src="<%= drink.strDrinkThumb %>/preview"
+                alt="<%= drink.strDrink %>"
+                loading="lazy"
+              >
+            <% } else { %>
+              <div class="card-img-placeholder">🍸</div>
+            <% } %>
+            <div class="card-index"><%= String(i + 1).padStart(3, '0') %></div>
+          </div>
+          <div class="card-body">
+            <div class="card-name"><%= drink.strDrink %></div>
+            <div class="card-sub">
+              <%= drink.strCategory || 'Cocktail' %> &nbsp;·&nbsp; ID <%= drink.idDrink %>
+            </div>
+          </div>
+          <div class="card-hover-line"></div>
+          <div class="card-arrow">→</div>
+        </a>
+      <% }); %>
+    </div>
+  </div>
+<% } %>
+
+<%- include('partials/footer') %>
